@@ -1,0 +1,95 @@
+/* style.css — Fresh & Happy Joke Generator theme */
+
+:root {
+  --bg-1: #ffecd2;   /* warm peach */
+  --bg-2: #fcb69f;   /* orange-pink gradient */
+  --card-bg: #ffffffcc;
+  --text-main: #2d2d2d;
+  --joke-text: #444;
+  --accent: #ff4e50;   /* funny red */
+  --accent-2: #f9d423; /* sunny yellow */
+  --accent-3: #24c6dc; /* fresh blue */
+  --radius: 20px;
+  --shadow: 0 12px 28px rgba(0,0,0,0.15);
+  --transition: 0.3s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Comic Sans MS", "Poppins", sans-serif;
+  background: linear-gradient(135deg, var(--bg-1), var(--bg-2));
+  padding: 20px;
+}
+
+/* Card box */
+.box {
+  width: min(500px, 95vw);
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(6px);
+  animation: floatIn 0.8s ease;
+}
+
+/* Title */
+.box h1 {
+  font-size: 1.6rem;
+  margin-bottom: 12px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* Joke text */
+#joke {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  margin: 18px 0;
+  color: var(--joke-text);
+  background: linear-gradient(90deg, var(--accent-2), var(--accent-3));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 600;
+  min-height: 60px;
+  transition: transform 0.3s ease;
+}
+
+#joke:hover {
+  transform: scale(1.05) rotate(-1deg);
+}
+
+/* Button */
+button {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  border: none;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 12px 20px;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  transition: var(--transition);
+}
+
+button:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.3);
+}
+
+/* Floating animation for card */
+@keyframes floatIn {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
